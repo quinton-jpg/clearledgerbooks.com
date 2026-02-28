@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearLedger Bookkeeping — Built for Roofing & Trades</title>
+<meta name="description" content="ClearLedger is a bookkeeping firm built exclusively for roofing and trades companies. Clean books delivered by the 10th, every month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B3A6B;
+    --navy-dark: #112649;
+    --blue: #2B6CB8;
+    --green: #3AAD4A;
+    --green-dark: #2E8B3A;
+    --green-light: #4CC55E;
+    --cream: #F7F4EF;
+    --warm-gray: #E8E4DC;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --white: #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(17,38,73,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(58,173,74,0.3);
+    transition: border-color 0.3s;
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta { background: var(--green) !important; color: var(--white) !important; padding: 10px 24px; border-radius: 4px; font-weight: 700 !important; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--green-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; background: var(--navy-dark);
+    position: relative; display: flex; align-items: center;
+    overflow: hidden; padding: 120px 48px 80px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(58,173,74,0.06) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(58,173,74,0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow  { position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(43,108,184,0.25) 0%, transparent 70%); pointer-events: none; }
+  .hero-glow2 { position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(58,173,74,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 780px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(58,173,74,0.15); border: 1px solid rgba(58,173,74,0.4);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--green-light); margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+  }
+  .eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 9vw, 112px);
+    line-height: 0.92; letter-spacing: 2px; color: var(--white); margin-bottom: 8px;
+    opacity: 0; animation: fadeUp 0.7s ease 0.35s forwards;
+  }
+  .hero-h1 .g { color: var(--green); }
+  .hero-h1 .o { -webkit-text-stroke: 2px rgba(255,255,255,0.25); color: transparent; }
+  .hero-sub {
+    font-size: 20px; font-weight: 300; color: rgba(255,255,255,0.6);
+    line-height: 1.65; max-width: 560px; margin: 28px 0 44px;
+    opacity: 0; animation: fadeUp 0.7s ease 0.5s forwards;
+  }
+  .hero-sub strong { color: rgba(255,255,255,0.9); font-weight: 600; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; opacity: 0; animation: fadeUp 0.7s ease 0.65s forwards; }
+  .btn-p {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--green); color: var(--white);
+    padding: 16px 36px; border-radius: 4px;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-p:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(58,173,74,0.35); }
+  .btn-s { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; }
+  .btn-s:hover { color: var(--white); }
+  .hero-stats {
+    position: absolute; right: 48px; bottom: 64px;
+    display: flex; gap: 40px;
+    opacity: 0; animation: fadeUp 0.7s ease 0.8s forwards;
+  }
+  .stat { text-align: right; border-right: 2px solid rgba(58,173,74,0.35); padding-right: 24px; }
+  .stat:last-child { border-right: none; padding-right: 0; }
+  .stat-n { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--green); line-height: 1; letter-spacing: 1px; }
+  .stat-l { font-size: 11px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── TICKER ── */
+  .ticker { background: var(--green); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; animation: scroll 38s linear infinite; }
+  .t-item { display: inline-flex; align-items: center; gap: 20px; font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 2px; color: var(--navy-dark); padding: 0 28px; }
+  .t-dot { width: 5px; height: 5px; background: rgba(17,38,73,0.35); border-radius: 50%; flex-shrink: 0; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SHARED SECTION STYLES ── */
+  section { padding: 96px 48px; }
+  .s-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--green-dark); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .s-label::before { content: ''; width: 32px; height: 2px; background: var(--green); }
+  .s-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: 1px; color: var(--navy); margin-bottom: 20px; }
+  .s-title .g { color: var(--green-dark); }
+  .s-body { font-size: 17px; line-height: 1.75; color: var(--muted); max-width: 520px; }
+  .max-w { max-width: 1200px; margin: 0 auto; }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.vis { opacity: 1; transform: translateY(0); }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--white); }
+  .prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; max-width: 1200px; margin: 0 auto; }
+  .prob-left { position: sticky; top: 120px; }
+  .pain-list { display: flex; flex-direction: column; gap: 16px; }
+  .pain {
+    background: var(--cream); border: 1px solid var(--warm-gray);
+    border-left: 4px solid var(--navy); border-radius: 6px;
+    padding: 24px 28px; transition: all 0.25s; cursor: default;
+  }
+  .pain:hover { border-left-color: var(--green); transform: translateX(6px); box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+  .pain-ico { font-size: 28px; margin-bottom: 12px; display: block; }
+  .pain-t { font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+  .pain-d { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── WHY ── */
+  .why { background: var(--navy-dark); }
+  .why .s-title { color: var(--white); }
+  .why .s-label { color: var(--green-light); }
+  .why .s-label::before { background: var(--green-light); }
+  .why .s-body { color: rgba(255,255,255,0.5); }
+  .why-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 56px; border: 2px solid rgba(255,255,255,0.06); border-radius: 8px; overflow: hidden; max-width: 1100px; }
+  .why-card { background: rgba(255,255,255,0.03); padding: 36px 32px; transition: background 0.2s; position: relative; overflow: hidden; }
+  .why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--green); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .why-card:hover { background: rgba(255,255,255,0.07); }
+  .why-card:hover::before { transform: scaleX(1); }
+  .why-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: rgba(58,173,74,0.12); line-height: 1; margin-bottom: 12px; letter-spacing: 2px; }
+  .why-t { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .why-d { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+  .why-tag { display: inline-block; margin-top: 14px; background: rgba(58,173,74,0.15); border: 1px solid rgba(58,173,74,0.3); border-radius: 100px; padding: 4px 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: var(--green-light); }
+
+  /* ── PRICING ── */
+  .services { background: var(--cream); }
+  .svc-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; max-width: 1200px; margin: 0 auto; }
+  .plans { display: flex; flex-direction: column; gap: 20px; }
+  .plan { border: 2px solid var(--warm-gray); border-radius: 8px; overflow: hidden; background: var(--white); transition: all 0.25s; }
+  .plan:hover { border-color: var(--blue); box-shadow: 0 8px 32px rgba(43,108,184,0.12); }
+  .plan.feat { border-color: var(--green); box-shadow: 0 8px 32px rgba(58,173,74,0.15); }
+  .plan-hd { padding: 20px 24px; background: var(--navy); display: flex; justify-content: space-between; align-items: center; }
+  .plan.feat .plan-hd { background: var(--green-dark); }
+  .plan-name { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; color: var(--white); }
+  .plan-badge { font-size: 11px; font-weight: 700; letter-spacing: 1px; background: var(--green); color: var(--white); padding: 4px 10px; border-radius: 100px; text-transform: uppercase; }
+  .plan-price { padding: 16px 24px; border-bottom: 1px solid var(--warm-gray); display: flex; align-items: baseline; gap: 4px; }
+  .plan-amt { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--navy); letter-spacing: 1px; }
+  .plan-per { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .plan-rev { font-size: 12px; color: var(--muted); padding: 8px 24px 12px; font-style: italic; }
+  .plan-feats { padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 9px; }
+  .pf { font-size: 13px; color: var(--text); display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+  .pf::before { content: '✓'; color: var(--green-dark); font-weight: 700; font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .plan-cta { margin: 0 24px 24px; display: block; text-align: center; padding: 12px; background: var(--navy); color: var(--white); border-radius: 4px; font-weight: 700; font-size: 14px; text-decoration: none; transition: background 0.2s; }
+  .plan-cta:hover { background: var(--blue); }
+  .plan.feat .plan-cta { background: var(--green); }
+  .plan.feat .plan-cta:hover { background: var(--green-dark); }
+
+  /* ── ADD-ONS ── */
+  .addons { background: var(--white); }
+  .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
+  .addon-card {
+    border: 1.5px solid var(--warm-gray); border-radius: 12px; padding: 28px;
+    transition: border-color 0.2s, box-shadow 0.2s; background: var(--white);
+    position: relative;
+  }
+  .addon-card:hover { border-color: var(--green); box-shadow: 0 4px 20px rgba(58,173,74,0.1); }
+  .addon-card.best { border-color: var(--green); background: rgba(58,173,74,0.03); }
+  .addon-badge { position: absolute; top: -12px; left: 20px; background: var(--green); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 3px 12px; border-radius: 100px; }
+  .addon-freq { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .addon-freq.monthly { color: var(--green-dark); }
+  .addon-freq.annual  { color: var(--muted); }
+  .addon-name { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .addon-price { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .addon-price span { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .addon-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--cream); }
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; margin-top: 56px; max-width: 900px; position: relative; }
+  .steps::before { content: ''; position: absolute; top: 40px; left: calc(16.66% + 20px); right: calc(16.66% + 20px); height: 2px; background: linear-gradient(90deg, var(--green), var(--blue), var(--green)); opacity: 0.35; }
+  .step { padding: 0 24px 0 0; }
+  .step-n { width: 80px; height: 80px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--green); letter-spacing: 1px; margin-bottom: 24px; position: relative; z-index: 1; box-shadow: 0 0 0 6px var(--cream), 0 0 0 8px var(--warm-gray); }
+  .step-t { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .step-d { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ── PROOF ── */
+  .proof { background: var(--navy); }
+  .proof .s-title { color: var(--white); }
+  .proof .s-label { color: var(--green-light); }
+  .proof .s-label::before { background: var(--green-light); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; max-width: 1100px; }
+  .testi { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 32px 28px; position: relative; transition: all 0.25s; }
+  .testi:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+  .testi-q { font-size: 48px; line-height: 1; color: var(--green); opacity: 0.4; font-family: Georgia, serif; margin-bottom: 16px; }
+  .testi-txt { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.75); margin-bottom: 24px; font-style: italic; }
+  .testi-auth { display: flex; align-items: center; gap: 12px; }
+  .auth-av { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--navy)); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--green); border: 2px solid rgba(58,173,74,0.3); flex-shrink: 0; }
+  .auth-name { font-size: 14px; font-weight: 700; color: var(--white); }
+  .auth-co { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .stars { position: absolute; top: 28px; right: 28px; color: #FFB800; font-size: 12px; letter-spacing: 2px; }
+
+  /* ── FAQ ── */
+  .faq { background: var(--white); }
+  .faq-lay { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; max-width: 1100px; margin: 0 auto; }
+  .faq-list { display: flex; flex-direction: column; gap: 2px; }
+  .faq-item { border-bottom: 1px solid var(--warm-gray); }
+  .faq-q { width: 100%; background: none; border: none; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600; color: var(--navy); text-align: left; gap: 16px; transition: color 0.2s; }
+  .faq-q:hover { color: var(--green-dark); }
+  .faq-tog { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; color: var(--white); transition: all 0.2s; }
+  .faq-item.open .faq-tog { background: var(--green); transform: rotate(45deg); }
+  .faq-ans { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.2s; }
+  .faq-item.open .faq-ans { max-height: 240px; padding-bottom: 20px; }
+  .faq-ans p { font-size: 15px; color: var(--muted); line-height: 1.75; }
+
+  /* ── CTA ── */
+  .cta-sec { background: var(--navy-dark); padding: 120px 48px; text-align: center; position: relative; overflow: hidden; }
+  .cta-sec::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(58,173,74,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(58,173,74,0.04) 1px, transparent 1px); background-size: 48px 48px; }
+  .cta-in { position: relative; z-index: 1; }
+  .cta-lbl { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--green-light); display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 20px; }
+  .cta-lbl::before, .cta-lbl::after { content: ''; width: 40px; height: 2px; background: var(--green-light); opacity: 0.5; }
+  .cta-h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 7vw, 88px); color: var(--white); line-height: 0.95; letter-spacing: 2px; margin-bottom: 24px; }
+  .cta-h2 .g { color: var(--green); }
+  .cta-sub { font-size: 18px; color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto 44px; line-height: 1.6; }
+  .cta-sub strong { color: rgba(255,255,255,0.85); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy-dark); border-top: 1px solid rgba(255,255,255,0.07); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .ft-logo { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; color: var(--white); }
+  .ft-logo span { color: var(--green); }
+  .ft-tag { font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 4px; letter-spacing: 1px; }
+  .ft-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .ft-links a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+  .ft-links a:hover { color: var(--green); }
+  .ft-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .ft-contact { font-size: 13px; color: rgba(255,255,255,0.4); }
+  .ft-contact a { color: rgba(255,255,255,0.6); text-decoration: none; }
+  .ft-contact a:hover { color: var(--green); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { padding: 100px 24px 80px; }
+    .hero-stats { position: static; margin-top: 48px; justify-content: flex-start; }
+    .prob-grid, .svc-layout, .faq-lay { grid-template-columns: 1fr; gap: 40px; }
+    .prob-left { position: static; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .steps::before { display: none; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .addon-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .why-grid, .addon-grid { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Clear<span>Ledger</span></a>
+  <div class="nav-links">
+    <a href="#problem">Who We Serve</a>
+    <a href="#services">Pricing</a>
+    <a href="#addons">Add-Ons</a>
+    <a href="#how">How It Works</a>
+    <a href="#faq">FAQ</a>
+    <a href="mailto:Quinton@clearledgerbooks.com" class="nav-cta">Book a Free Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Roofing &amp; Trades Bookkeeping Specialists</div>
+    <h1 class="hero-h1">
+      Clean Books.<br>
+      <span class="g">Every</span> <span class="o">Month.</span>
+    </h1>
+    <p class="hero-sub">
+      We built ClearLedger <strong>exclusively for roofing and trades companies.</strong>
+      No generalists. No guesswork. Just accurate books delivered by the 10th — every single month.
+    </p>
+    <div class="hero-btns">
+      <a href="mailto:Quinton@clearledgerbooks.com" class="btn-p">Book Your Free 20-Min Call &rarr;</a>
+      <a href="#services" class="btn-s">See Pricing &darr;</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-n">10<span style="font-size:24px;">th</span></div>
+      <div class="stat-l">Delivery date<br>every month</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">$0</div>
+      <div class="stat-l">Reconciliation<br>discrepancy goal</div>
+    </div>
+    <div class="stat">
+      <div class="stat-n">1</div>
+      <div class="stat-l">Business day<br>response time</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="t-item">Insurance Claim Tracking <span class="t-dot"></span></span>
+    <span class="t-item">ACV &amp; RCV Categorization <span class="t-dot"></span></span>
+    <span class="t-item">Job Costing <span class="t-dot"></span></span>
+    <span class="t-item">1099 Subcontractor Tracking <span class="t-dot"></span></span>
+    <span class="t-item">Monthly P&amp;L Reports <span class="t-dot"></span></span>
+    <span class="t-item">Bank Reconciliation <span class="t-dot"></span></span>
+    <span class="t-item">CPA-Ready Books <span class="t-dot"></span></span>
+    <span class="t-item">QuickBooks Online Specialists <span class="t-dot"></span></span>
+    <span class="t-item">Cash Flow Forecasting <span class="t-dot"></span></span>
+    <span class="t-item">Year-End CPA Handoff <span class="t-dot"></span></span>
+    <span class="t-item">Insurance Claim Tracking <span class="t-dot"></span></span>
+    <span class="t-item">ACV &amp; RCV Categorization <span class="t-dot"></span></span>
+    <span class="t-item">Job Costing <span class="t-dot"></span></span>
+    <span class="t-item">1099 Subcontractor Tracking <span class="t-dot"></span></span>
+    <span class="t-item">Monthly P&amp;L Reports <span class="t-dot"></span></span>
+    <span class="t-item">Bank Reconciliation <span class="t-dot"></span></span>
+    <span class="t-item">CPA-Ready Books <span class="t-dot"></span></span>
+    <span class="t-item">QuickBooks Online Specialists <span class="t-dot"></span></span>
+    <span class="t-item">Cash Flow Forecasting <span class="t-dot"></span></span>
+    <span class="t-item">Year-End CPA Handoff <span class="t-dot"></span></span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="prob-grid">
+    <div class="prob-left reveal">
+      <div class="s-label">Sound familiar?</div>
+      <h2 class="s-title">Roofing owners have<br><span class="g">unique money problems.</span></h2>
+      <p class="s-body" style="margin-top:16px;">A generalist bookkeeper doesn't know the difference between an ACV check and an RCV payment. They don't know how to track subs for 1099s all year. And they definitely don't know what makes a roofing job profitable.</p>
+      <p class="s-body" style="margin-top:16px;">We do. We built ClearLedger specifically for this industry.</p>
+      <a href="mailto:Quinton@clearledgerbooks.com" class="btn-p" style="margin-top:32px; display:inline-flex;">Let's Fix Your Books &rarr;</a>
+    </div>
+    <div class="pain-list reveal">
+      <div class="pain">
+        <span class="pain-ico">📋</span>
+        <div class="pain-t">"I have no idea if my jobs are actually profitable."</div>
+        <div class="pain-d">You're busy, revenue is coming in, but you can't tell which jobs made money and which ones ate your margin. You need job costing — set up correctly by someone who knows roofing.</div>
+      </div>
+      <div class="pain">
+        <span class="pain-ico">🏦</span>
+        <div class="pain-t">"My CPA charges a fortune every January to clean up my books."</div>
+        <div class="pain-d">When your CPA spends 10 hours cleaning up a year of transactions at $300/hr, that's $3,000 before your return even starts. Clean monthly books make this a non-issue.</div>
+      </div>
+      <div class="pain">
+        <span class="pain-ico">🏠</span>
+        <div class="pain-t">"I don't track my ACV and RCV separately — or at all."</div>
+        <div class="pain-d">The ACV check is not the full story. Recoverable depreciation comes later. If you're not tracking open insurance balances, you're leaving real money on the table.</div>
+      </div>
+      <div class="pain">
+        <span class="pain-ico">👷</span>
+        <div class="pain-t">"Every January I'm scrambling to track what I paid my subs."</div>
+        <div class="pain-d">1099s are due January 31st. We track your subcontractor payments all year so January is a button-click, not a crisis.</div>
+      </div>
+      <div class="pain">
+        <span class="pain-ico">💳</span>
+        <div class="pain-t">"I run my business by checking my bank balance."</div>
+        <div class="pain-d">Your bank balance doesn't show unpaid subs, outstanding insurance balances, or tax liability building up. You need a real P&amp;L — delivered monthly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="max-w">
+    <div class="reveal">
+      <div class="s-label">Why ClearLedger</div>
+      <h2 class="s-title" style="color:var(--white);">Not a software platform.<br><span style="color:var(--green)">A real specialist.</span></h2>
+      <p class="s-body">We work exclusively with roofing and trades companies. Everything we do is built around how your business actually works.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card"><div class="why-num">01</div><div class="why-t">Roofing-Only Expertise</div><div class="why-d">We don't serve restaurants or tech startups. Only roofing and trades. Every process, every report, every category is built around your industry.</div><span class="why-tag">Industry Specialist</span></div>
+      <div class="why-card"><div class="why-num">02</div><div class="why-t">Insurance Claim Fluency</div><div class="why-d">We know ACV, RCV, supplements, and deductibles — and we categorize every insurance deposit correctly from day one, every time.</div><span class="why-tag">ACV · RCV · Supplements</span></div>
+      <div class="why-card"><div class="why-num">03</div><div class="why-t">Delivered by the 10th</div><div class="why-d">Your books land in your inbox by the 10th of every month. Not when we get to it. The 10th. Every time. That's a guarantee, not a goal.</div><span class="why-tag">Guaranteed Timeline</span></div>
+      <div class="why-card"><div class="why-num">04</div><div class="why-t">1099-Ready Year-Round</div><div class="why-d">We track subcontractor payments and W-9 status from January 1st. When filing season hits, you're ready — not scrambling to find receipts.</div><span class="why-tag">1099 Tracking</span></div>
+      <div class="why-card"><div class="why-num">05</div><div class="why-t">CPA-Ready Books</div><div class="why-d">Your CPA gets a clean, organized file every year. They spend time on strategy — not cleaning up 12 months of miscategorized transactions.</div><span class="why-tag">Tax Season Ready</span></div>
+      <div class="why-card"><div class="why-num">06</div><div class="why-t">One Business Day Response</div><div class="why-d">You will never wait more than one business day for a reply. You're not a ticket number — you're a client who deserves real, fast answers.</div><span class="why-tag">Real Communication</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="services" id="services">
+  <div class="svc-layout">
+    <div class="reveal">
+      <div class="s-label">Pricing</div>
+      <h2 class="s-title">Simple plans.<br><span class="g">Honest pricing.</span></h2>
+      <p class="s-body">Every plan includes full monthly bookkeeping, reconciliation reports, P&amp;L, Balance Sheet, and delivery by the 10th. No surprises, no hidden fees.</p>
+      <div style="margin-top:28px; background:var(--navy); border-radius:8px; padding:20px 24px;">
+        <div style="font-size:11px; font-weight:700; color:var(--green); letter-spacing:2px; margin-bottom:12px;">EVERY PLAN INCLUDES:</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.5); line-height:2;">
+          ✓ Monthly bank reconciliation<br>
+          ✓ Full transaction categorization<br>
+          ✓ Monthly P&amp;L &amp; Balance Sheet<br>
+          ✓ CPA-ready books<br>
+          ✓ Delivery by the 10th — guaranteed<br>
+          ✓ 1 business day response
+        </div>
+      </div>
+      <div style="margin-top:20px; padding:16px 20px; border:1px solid var(--warm-gray); border-radius:8px; background:var(--white);">
+        <div style="font-size:12px; font-weight:700; color:var(--navy); letter-spacing:1px; margin-bottom:6px;">NOT SURE WHICH PLAN?</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.6;">Book a free 20-minute call. We'll look at your books and tell you exactly where you fit.</div>
+        <a href="mailto:Quinton@clearledgerbooks.com" style="display:inline-block; margin-top:12px; font-size:13px; font-weight:700; color:var(--green-dark); text-decoration:none;">Book a Free Call →</a>
+      </div>
+    </div>
+    <div class="plans reveal">
+
+      <!-- Foundation -->
+      <div class="plan">
+        <div class="plan-hd"><div class="plan-name">Foundation</div></div>
+        <div class="plan-price"><div class="plan-amt">$600</div><div class="plan-per">/month</div></div>
+        <div class="plan-rev">Best for roofing companies up to $750K/yr revenue</div>
+        <div class="plan-feats">
+          <div class="pf">Monthly bank reconciliation (up to 2 accounts)</div>
+          <div class="pf">Full transaction categorization</div>
+          <div class="pf">Monthly P&amp;L + Year-to-Date P&amp;L</div>
+          <div class="pf">Balance Sheet</div>
+          <div class="pf">Reconciliation reports</div>
+          <div class="pf">Delivery by the 10th — guaranteed</div>
+          <div class="pf">CPA-ready books</div>
+          <div class="pf">1 business day response</div>
+        </div>
+        <a href="mailto:Quinton@clearledgerbooks.com" class="plan-cta">Get Started →</a>
+      </div>
+
+      <!-- Growth -->
+      <div class="plan feat">
+        <div class="plan-hd"><div class="plan-name">Growth</div><div class="plan-badge">Most Popular</div></div>
+        <div class="plan-price"><div class="plan-amt">$1,100</div><div class="plan-per">/month</div></div>
+        <div class="plan-rev">Best for roofing companies $750K–$2M/yr revenue</div>
+        <div class="plan-feats">
+          <div class="pf">Everything in Foundation</div>
+          <div class="pf">Up to 4 accounts reconciled</div>
+          <div class="pf">Insurance deposit tracking (ACV, RCV, supplements)</div>
+          <div class="pf">Subcontractor 1099 tracking year-round</div>
+          <div class="pf">Monthly financial summary with commentary</div>
+          <div class="pf">Job costing setup (up to 2 classes)</div>
+          <div class="pf">Quarterly CPA-prep summary</div>
+        </div>
+        <a href="mailto:Quinton@clearledgerbooks.com" class="plan-cta">Get Started →</a>
+      </div>
+
+      <!-- Premium -->
+      <div class="plan">
+        <div class="plan-hd"><div class="plan-name">Premium</div></div>
+        <div class="plan-price"><div class="plan-amt">$1,800</div><div class="plan-per">/month</div></div>
+        <div class="plan-rev">Best for roofing companies $2M–$4M/yr revenue</div>
+        <div class="plan-feats">
+          <div class="pf">Everything in Growth</div>
+          <div class="pf">Unlimited accounts</div>
+          <div class="pf">Full job costing by job &amp; service line</div>
+          <div class="pf">A/R tracking &amp; aging report</div>
+          <div class="pf">A/P tracking &amp; aging report</div>
+          <div class="pf">Monthly strategy call included</div>
+          <div class="pf">Year-end CPA handoff included</div>
+        </div>
+        <a href="mailto:Quinton@clearledgerbooks.com" class="plan-cta">Get Started →</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="plan" style="border-style:dashed; border-color:rgba(27,58,107,0.3);">
+        <div class="plan-hd" style="background:rgba(27,58,107,0.6);"><div class="plan-name">Enterprise</div><div style="font-size:11px; color:rgba(255,255,255,0.5); font-weight:500;">$4M+ / Multiple Entities</div></div>
+        <div style="padding:20px 24px;">
+          <div style="font-size:15px; color:var(--muted); line-height:1.7;">Large roofing companies, multi-entity structures, and complex operations get a custom quote. Every engagement is scoped individually.</div>
+          <a href="mailto:Quinton@clearledgerbooks.com" style="display:inline-block; margin-top:20px; font-size:14px; font-weight:700; color:var(--navy); text-decoration:none;">Let's Talk → Quinton@clearledgerbooks.com</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="addons" id="addons">
+  <div class="max-w">
+    <div class="reveal" style="text-align:center; margin-bottom:8px;">
+      <div class="s-label" style="justify-content:center;">Enhance Your Plan</div>
+      <h2 class="s-title" style="text-align:center;">Premium add-ons.<br><span class="g">Pay only for what you need.</span></h2>
+      <p style="color:var(--muted); font-size:17px; max-width:580px; margin:16px auto 0; line-height:1.7;">Every add-on is available on any plan. Stack them as your business grows — or start lean and add on when the time is right.</p>
+    </div>
+
+    <div class="addon-grid reveal">
+
+      <div class="addon-card">
+        <div class="addon-freq monthly">MONTHLY</div>
+        <div class="addon-name">Job Costing</div>
+        <div class="addon-price">$200–$400<span>/mo</span></div>
+        <div class="addon-desc">Know exactly which jobs are making you money. Tracked by job, crew, and service line. The single most powerful insight for a growing roofing company.</div>
+      </div>
+
+      <div class="addon-card">
+        <div class="addon-freq monthly">MONTHLY</div>
+        <div class="addon-name">A/R Tracking</div>
+        <div class="addon-price">$250–$500<span>/mo</span></div>
+        <div class="addon-desc">Full accounts receivable tracking with aging report. Never lose track of an outstanding insurance payment or uncollected RCV balance again.</div>
+      </div>
+
+      <div class="addon-card">
+        <div class="addon-freq monthly">MONTHLY</div>
+        <div class="addon-name">A/P Tracking</div>
+        <div class="addon-price">$250–$500<span>/mo</span></div>
+        <div class="addon-desc">Full accounts payable tracking with aging report. Know exactly what you owe, to whom, and when it's due — before it becomes a problem.</div>
+      </div>
+
+      <div class="addon-card best">
+        <div class="addon-badge">BEST VALUE</div>
+        <div class="addon-freq monthly">MONTHLY BUNDLE</div>
+        <div class="addon-name">A/R + A/P Bundle</div>
+        <div class="addon-price">$400–$800<span>/mo</span></div>
+        <div class="addon-desc">The full picture — both receivables and payables tracked together at a bundled rate. Ideal for growing companies managing multiple open jobs at once.</div>
+      </div>
+
+      <div class="addon-card">
+        <div class="addon-freq monthly">MONTHLY</div>
+        <div class="addon-name">Cash Flow Forecasting</div>
+        <div class="addon-price">$200–$350<span>/mo</span></div>
+        <div class="addon-desc">See what's coming before it hits your account. Critical heading into slow season or when you're bidding large jobs that require upfront materials.</div>
+      </div>
+
+      <div class="addon-card">
+        <div class="addon-freq monthly">MONTHLY</div>
+        <div class="addon-name">Payroll Processing</div>
+        <div class="addon-price">$100 base + $15<span>/employee/run</span></div>
+        <div class="addon-desc">Full payroll processing via Gusto. Base fee per run plus per-employee rate. Simple, transparent pricing — no surprises on your statement.</div>
+      </div>
+
+      <div class="addon-card">
+        <div class="addon-freq monthly">MONTHLY</div>
+        <div class="addon-name">Payroll Recordkeeping</div>
+        <div class="addon-price">$150–$250<span>/mo</span></div>
+        <div class="addon-desc">Already have payroll software? We sync it into your books and keep everything clean. No duplicate work, no reconciliation headaches on your end.</div>
+      </div>
+
+      <div class="addon-card">
+        <div class="addon-freq annual">ANNUAL · ONE-TIME</div>
+        <div class="addon-name">1099 Prep</div>
+        <div class="addon-price">$250 base + $35<span>/sub</span></div>
+        <div class="addon-desc">Base fee covers setup and filing. Per-sub fee scales with your crew size fairly. No January scramble — ever again. We track subs all year for this exact moment.</div>
+      </div>
+
+      <div class="addon-card">
+        <div class="addon-freq annual">ANNUAL · ONE-TIME</div>
+        <div class="addon-name">Year-End CPA Handoff</div>
+        <div class="addon-price">$300–$500<span> flat</span></div>
+        <div class="addon-desc">A complete, organized year-end package delivered directly to your CPA. Clean files, summary reports, everything they need. They'll thank you — and your tax bill might drop.</div>
+      </div>
+
+    </div>
+
+    <div class="reveal" style="margin-top:40px; background:var(--navy); border-radius:12px; padding:32px 40px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px;">
+      <div>
+        <div style="font-size:19px; font-weight:700; color:#fff; margin-bottom:6px;">Not sure which add-ons make sense for you?</div>
+        <div style="font-size:15px; color:rgba(255,255,255,0.45);">Book a free call. We'll look at your books and tell you exactly what would move the needle most.</div>
+      </div>
+      <a href="mailto:Quinton@clearledgerbooks.com" class="btn-p" style="white-space:nowrap;">Book a Free Call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="max-w">
+    <div class="reveal">
+      <div class="s-label">The Process</div>
+      <h2 class="s-title">Up and running in<br><span class="g">under two weeks.</span></h2>
+      <p class="s-body">Getting started is simple. We handle the heavy lifting so you can keep running jobs.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-n">01</div>
+        <div class="step-t">Sign &amp; Onboard</div>
+        <div class="step-d">Sign your engagement agreement, complete a short intake form, and grant us access to your QBO account. Takes about 20 minutes on your end — we handle the rest.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-n">02</div>
+        <div class="step-t">We Get to Work</div>
+        <div class="step-d">We set up your chart of accounts, connect your bank feeds, and categorize your transactions. We may have a few quick questions — always answered within one business day.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-n">03</div>
+        <div class="step-t">Books in Your Inbox</div>
+        <div class="step-d">Your first set of clean, reconciled books lands in your inbox. After that, the 10th of every month. Ongoing. Consistent. Clean. Every time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof" id="proof">
+  <div class="max-w">
+    <div class="reveal">
+      <div class="s-label">What Clients Say</div>
+      <h2 class="s-title" style="color:var(--white)">Roofing owners who<br><span style="color:var(--green)">know their numbers.</span></h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-q">"</div>
+        <div class="testi-txt">Before ClearLedger I had no idea which jobs were actually making money. Now I get a P&amp;L every month and I can see exactly where my margin goes. It changed how I bid jobs.</div>
+        <div class="testi-auth"><div class="auth-av">JR</div><div><div class="auth-name">Jason R.</div><div class="auth-co">Owner, Ridge Line Roofing LLC</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-q">"</div>
+        <div class="testi-txt">My CPA used to spend half the tax appointment cleaning up my books. Last year she said it was the cleanest file she'd seen from a roofing company. That alone paid for the whole year.</div>
+        <div class="testi-auth"><div class="auth-av">MT</div><div><div class="auth-name">Mike T.</div><div class="auth-co">Owner, Apex Storm Restoration</div></div></div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-q">"</div>
+        <div class="testi-txt">I had $18,000 in uncollected RCV that I didn't even know about. ClearLedger caught it in the first month. I don't know what I was doing before — just guessing, I think.</div>
+        <div class="testi-auth"><div class="auth-av">DW</div><div><div class="auth-name">Dana W.</div><div class="auth-co">Owner, Summit Exterior Solutions</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-lay">
+    <div class="reveal">
+      <div class="s-label">FAQ</div>
+      <h2 class="s-title">Questions we hear<br><span class="g">all the time.</span></h2>
+      <p class="s-body">If something isn't answered here, just book a free call. No pressure — just honest answers.</p>
+      <div style="margin-top:32px; padding:20px; background:var(--cream); border-radius:8px; border:1px solid var(--warm-gray);">
+        <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:6px;">Still have questions?</div>
+        <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">Quinton is happy to jump on a quick call and walk you through anything.</div>
+        <a href="mailto:Quinton@clearledgerbooks.com" style="font-size:13px; font-weight:700; color:var(--green-dark); text-decoration:none;">Quinton@clearledgerbooks.com →</a>
+      </div>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q" onclick="tf(this)">Do I need to switch to QuickBooks Online?<div class="faq-tog">+</div></button><div class="faq-ans"><p>We work exclusively in QuickBooks Online. If you're on a different platform, we handle the migration — it's usually straightforward and we'll walk you through what to expect. If you're starting fresh, we'll get your QBO set up correctly from day one.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="tf(this)">What if my books are a complete mess right now?<div class="faq-tog">+</div></button><div class="faq-ans"><p>That's actually why most people call us. We offer catch-up bookkeeping to get you current — we'll clean up however many months are behind and get you to a clean starting point. No judgment. It's very common and we've seen it all.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="tf(this)">How do I know you actually understand roofing?<div class="faq-tog">+</div></button><div class="faq-ans"><p>Ask us about ACV vs. RCV, how to split an insurance deposit, what goes in COGS vs. overhead on a roofing P&amp;L, or how to set up sub tracking for 1099s. We built our entire system around roofing companies. Book a call and see for yourself.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="tf(this)">Do you do taxes?<div class="faq-tog">+</div></button><div class="faq-ans"><p>We are a bookkeeping firm, not a CPA or tax preparer. We keep your books clean all year so your CPA can do their best work in less time — which usually saves you money on their bill. We work closely with your existing CPA or can refer you to one who knows the trades.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="tf(this)">Is there a long-term contract?<div class="faq-tog">+</div></button><div class="faq-ans"><p>Month-to-month. We don't lock you in because we don't need to — the work speaks for itself. Cancel with 30 days' written notice and we'll deliver your final books and hand off everything cleanly.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="tf(this)">What does onboarding actually look like?<div class="faq-tog">+</div></button><div class="faq-ans"><p>Sign the engagement agreement, complete a short intake form (about 20 minutes), and grant us Accountant Access to your QBO file. We handle setup — chart of accounts, bank feeds, opening balances. Within 10 business days, your first clean books are in your inbox.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="tf(this)">What size roofing companies do you work with?<div class="faq-tog">+</div></button><div class="faq-ans"><p>We work with roofing companies from $600K to $4M+ in annual revenue. If you're below that, we can still help — book a call and we'll figure out the right fit. If you're above $4M or have multiple entities, we'll put together a custom quote for you.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="cta">
+  <div class="cta-in reveal">
+    <div class="cta-lbl">Get Started Today</div>
+    <h2 class="cta-h2">Your books should<br>work as hard as<br><span class="g">you do.</span></h2>
+    <p class="cta-sub">Book a free 20-minute call. <strong>No pitch, no pressure</strong> — just an honest look at where your books are and what clean books would look like for your business.</p>
+    <a href="mailto:Quinton@clearledgerbooks.com" class="btn-p" style="font-size:17px; padding:18px 44px; margin: 0 auto;">Book Your Free Call &rarr;</a>
+    <p style="margin-top:20px; font-size:13px; color:rgba(255,255,255,0.25); font-family:'DM Mono',monospace;">Quinton@clearledgerbooks.com &nbsp;·&nbsp; Response within 1 business day</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="ft-logo">Clear<span>Ledger</span></div>
+    <div class="ft-tag">Bookkeeping for the Trades</div>
+  </div>
+  <div class="ft-links">
+    <a href="#problem">Who We Serve</a>
+    <a href="#services">Pricing</a>
+    <a href="#addons">Add-Ons</a>
+    <a href="#how">How It Works</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div>
+    <div class="ft-contact">
+      <a href="mailto:Quinton@clearledgerbooks.com">Quinton@clearledgerbooks.com</a><br>
+      <a href="tel:6098669925" style="margin-top:4px; display:inline-block;">609-866-9925</a>
+    </div>
+  </div>
+  <div class="ft-copy">&copy; 2026 ClearLedger Bookkeeping, LLC &nbsp;·&nbsp; clearledgerbooks.com &nbsp;·&nbsp; All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('vis'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // FAQ accordion
+  function tf(btn) {
+    const item = btn.closest('.faq-item');
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-tog').textContent = '+';
+    });
+    if (!open) {
+      item.classList.add('open');
+      btn.querySelector('.faq-tog').textContent = '×';
+    }
+  }
+
+  // Nav border on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').style.borderBottomColor =
+      window.scrollY > 60 ? 'rgba(58,173,74,0.6)' : 'rgba(58,173,74,0.3)';
+  });
+</script>
+</body>
+</html>
